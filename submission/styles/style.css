@@ -1,0 +1,429 @@
+/* =========================================
+   Palet
+   beige        #E6DAC4  -> background halaman
+   biru         #2E4E6B  -> kartu artikel & aside
+   cokelat tua  #37261D  -> header, nav, footer
+   emas         #B8912F  -> garis tipis
+   emas terang  #DEB65C  -> teks aksen di atas biru
+   ========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.78;
+  color: #2A211B;
+  background-color: #E6DAC4;
+}
+
+h1, h2, h3, .footer-big {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* ===== Nav: diam dulu, nempel saat discroll ===== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #37261D;
+  border-bottom: 2px solid #B8912F;
+  padding: 13px 24px;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 34px;
+  list-style: none;
+}
+
+nav a {
+  color: #F0E6D4;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav a:hover,
+nav a:focus {
+  font-weight: 700;
+  color: #DEB65C;
+}
+
+/* ===== Header ===== */
+header {
+  background-color: #37261D;
+  color: #F0E6D4;
+  text-align: center;
+  padding: 52px 24px 44px;
+  border-bottom: 3px solid #B8912F;
+}
+
+.crest {
+  width: 104px;
+  height: auto;
+  margin-bottom: 18px;
+}
+
+.kicker {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #B8912F;
+}
+
+header h1 {
+  font-size: 50px;
+  line-height: 1.1;
+  margin: 10px 0 16px;
+  color: #FBF8F2;
+}
+
+.tagline {
+  max-width: 580px;
+  margin: 0 auto;
+  font-size: 17px;
+  color: #D6CCBC;
+}
+
+/* ===== Main: flexbox ===== */
+main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px;
+  max-width: 1240px;
+  margin: 48px auto;
+  padding: 0 28px;
+}
+
+#content {
+  flex: 2 1 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* artikel kedua melebar penuh di baris sendiri */
+#artikel-2,
+.divider {
+  flex: 1 1 100%;
+}
+
+/* ===== Kartu artikel ===== */
+article {
+  background-color: #2E4E6B;
+  color: #E7EEF4;
+  padding: 34px 32px;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(45, 30, 20, 0.22);
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #DEB65C;
+}
+
+article h2 {
+  font-size: 33px;
+  line-height: 1.25;
+  color: #FBF8F2;
+  margin: 6px 0 20px;
+}
+
+article h3 {
+  font-size: 23px;
+  color: #DEB65C;
+  margin: 30px 0 6px;
+}
+
+article p + p {
+  margin-top: 14px;
+}
+
+article strong {
+  color: #FBF8F2;
+}
+
+/* kutipan besar */
+.pull {
+  border-top: 1px solid #DEB65C;
+  border-bottom: 1px solid #DEB65C;
+  margin: 32px 0 8px;
+  padding: 22px 8px;
+}
+
+.pull p {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-size: 25px;
+  line-height: 1.45;
+  color: #F0E6D4;
+  text-align: center;
+}
+
+/* ===== Garis waktu sejarah ===== */
+.timeline {
+  list-style: none;
+  margin: 26px 0 8px;
+  padding-left: 22px;
+  border-left: 2px solid #4E6E8C;
+}
+
+.timeline li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 20px;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 9px;
+  width: 12px;
+  height: 12px;
+  background-color: #DEB65C;
+  border: 2px solid #2E4E6B;
+  border-radius: 50%;
+}
+
+.timeline .year {
+  display: block;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #DEB65C;
+  letter-spacing: 0.5px;
+}
+
+.timeline p {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* ===== Foto destinasi + fakta ===== */
+.venue {
+  margin: 16px 0 34px;
+}
+
+.venue img {
+  width: 60%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+.fakta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 40px;
+  list-style: none;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #4E6E8C;
+  font-size: 16px;
+}
+
+.fakta span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #DEB65C;
+}
+
+/* ===== Aside ===== */
+aside {
+  flex: 1 1 300px;
+  background-color: #2E4E6B;
+  color: #E7EEF4;
+  padding: 34px 30px;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(45, 30, 20, 0.22);
+  text-align: center;
+}
+
+.crest-small {
+  width: 58px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+aside h2 {
+  font-size: 26px;
+  color: #FBF8F2;
+  margin-bottom: 16px;
+}
+
+.aside-intro {
+  font-size: 15px;
+  text-align: left;
+  color: #C9D6E2;
+  margin-bottom: 20px;
+}
+
+.disiplin {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 26px;
+}
+
+.disiplin li {
+  border-left: 2px solid #DEB65C;
+  padding: 2px 0 2px 14px;
+  margin-bottom: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.disiplin strong {
+  display: block;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-size: 20px;
+  color: #FBF8F2;
+  font-weight: 600;
+}
+
+.foto {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+aside h3.sub {
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #DEB65C;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid #4E6E8C;
+}
+
+.aside-list {
+  list-style: none;
+  font-size: 16px;
+  text-align: left;
+}
+
+.aside-list li {
+  padding: 5px 0;
+}
+
+.aside-list a {
+  color: #FBF8F2;
+  text-decoration: none;
+  border-bottom: 1px solid #4E6E8C;
+}
+
+.aside-list a:hover,
+.aside-list a:focus {
+  border-bottom-color: #DEB65C;
+}
+
+/* ===== Sepatu kuda ===== */
+.shoe-header {
+  width: 62px;
+  height: auto;
+  display: block;
+  margin: 18px auto 0;
+}
+
+.shoe-aside {
+  width: 46px;
+  height: auto;
+  display: block;
+  margin: 26px auto 0;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 30px;
+}
+
+.divider img {
+  width: 54px;
+  height: auto;
+}
+
+.divider .rule {
+  flex: 1;
+  height: 1px;
+  background-color: #B8912F;
+}
+
+/* ===== Footer ===== */
+footer {
+  background-color: #37261D;
+  color: #B7A895;
+  text-align: center;
+  padding: 40px 24px 32px;
+  border-top: 3px solid #B8912F;
+}
+
+.rider {
+  width: 190px;
+  height: auto;
+  margin-bottom: 8px;
+  opacity: 0.55;
+}
+
+.footer-big {
+  font-size: 30px;
+  color: #FBF8F2;
+  margin-bottom: 6px;
+}
+
+footer p {
+  font-size: 15px;
+}
+
+/* ===== Layar kecil ===== */
+@media (max-width: 760px) {
+  body {
+    font-size: 16px;
+  }
+
+  nav ul {
+    gap: 8px 20px;
+  }
+
+  nav a {
+    font-size: 15px;
+  }
+
+  header h1 {
+    font-size: 38px;
+  }
+
+  main {
+    flex-direction: column;
+    margin: 30px auto;
+    padding: 0 18px;
+  }
+
+  article {
+    padding: 26px 22px;
+  }
+
+  article h2 {
+    font-size: 28px;
+  }
+
+  .pull p {
+    font-size: 21px;
+  }
+}
